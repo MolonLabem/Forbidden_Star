@@ -280,7 +280,8 @@
       var data=await load(),catalog=data.catalog,cards=data.cards;if(closed) return;content.replaceChildren();
       heading.querySelector('.fs-mode-badge').textContent=root.FSModes.label(displayMode)+(catalog.ruleVersion?' · '+catalog.ruleVersion:'');
       var cart=element('section','',content,'fs-print-selection'),cartHead=element('div','',cart,'fs-print-cart-head');element('h3','Карты',cartHead);
-      var chooseCards=button('Выбрать карты',cartHead,async function () {
+      var cartNav=element('div','',cartHead,'fs-print-cart-nav');
+      var chooseCards=button('Выбрать карты',cartNav,async function () {
         chooseCards.disabled=true;
         try {await api.setMode(true);returnFocus=document.querySelector('.fs-print-modebar')||returnFocus;dialog.close();returnFocus?.scrollIntoView({block:'nearest'});}
         catch(error) {status.textContent=error.message;}
@@ -290,7 +291,7 @@
       if(root.IntersectionObserver)thumbObserver=new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {if(entry.isIntersecting){thumbObserver.unobserve(entry.target);loadThumbnail(entry.target.querySelector('img'));}});
       },{root:list,rootMargin:'120px'});
-      var empty=element('div','',cart,'fs-print-empty');element('p','Карты ещё не выбраны',empty);element('small','Отметьте карты в картотеке или добавьте всю фракцию.',empty);
+      var empty=element('div','',cart,'fs-print-empty');element('p','В наборе пока нет карт',empty);
       var cartActions=element('div','',cart,'fs-print-cart-actions');
       var addFaction=button('Добавить фракцию',cartActions,async function () {
         if(addFaction.disabled)return;
@@ -300,7 +301,20 @@
         finally {addFaction.disabled=busy;addFaction.textContent='Добавить фракцию';}
       });addFaction.hidden=!catalog.factions.some(function (f) {return f.id===options.factionId;});addFaction.title='Боевые карты, приказы и события — по одному экземпляру';
       var clear=button('Очистить',cartActions,api.clear,'fs-print-quiet');
-      var pane=element('section','',content,'fs-print-sheet-pane'),settings=element('div','',pane,'fs-print-settings');
+      var pane=element('section','',content,'fs-print-sheet-pane');
+      var previewHead=element('div','',pane,'fs-print-preview-head');
+      var previewTitle=element('h3','Предпросмотр листа',previewHead,'fs-print-preview-title');
+      button('К набору',previewHead,function () {
+        cartHead.scrollIntoView({block:'start'});
+        chooseCards.focus({preventScroll:true});
+      },'fs-print-preview-jump');
+      previewTitle.id='fs-print-preview-title';previewTitle.tabIndex=-1;
+      var previewJump=button('К предпросмотру',cartNav,function () {
+        previewTitle.scrollIntoView({block:'start'});
+        previewTitle.focus({preventScroll:true});
+      },'fs-print-preview-jump');
+      previewJump.setAttribute('aria-controls',previewTitle.id);
+      var settings=element('div','',pane,'fs-print-settings');
       function select(label,values,value,parent) {
         var field=element('label',label,parent||settings),node=element('select','',field);node.setAttribute('aria-label',label);
         values.forEach(function (pair) {element('option',pair[1],node).value=pair[0];});node.value=value;return node;
@@ -338,7 +352,7 @@
       function valid() {return !!margin.value && margin.validity.valid && validOptions(currentOptions()) && Array.from(list.querySelectorAll('input')).every(function (i) {return !!i.value && i.validity.valid;});}
       function invalidate() {
         if(pdfUrl) URL.revokeObjectURL(pdfUrl);pdfUrl=null;
-        download.hidden=true;download.removeAttribute('href');download.removeAttribute('download');generate.hidden=false;
+        download.hidden=true;download.removeAttribute('href');download.removeAttribute('download');generate.hidden=!api.count()&&!busy;
       }
       function rememberQuality(card,preview,style) {
         qualityResults.set(card.id,{style:style,value:preview.fsQuality});showQuality();
@@ -446,10 +460,12 @@
         });
         empty.hidden=!!ids.length;list.hidden=!ids.length;clear.disabled=busy||!ids.length;
         chooseCards.textContent=ids.length?'Выбрать ещё':'Выбрать карты';
+        chooseCards.classList.toggle('fs-print-primary',!ids.length);
+        previewJump.hidden=previewHead.hidden=!ids.length;
         if(!ids.length&&focusedRow)chooseCards.focus();
         try {
           var count=total(cards,quantities),grid=root.FSPaper.layout(catalog,currentOptions());
-          summary.textContent=count?count+' экз. · '+ids.length+' разных карт · '+Math.ceil(count/grid.capacity)+' лист.':'Выберите карты для печати';
+          summary.textContent=count?count+' экз. · '+ids.length+' разных карт · '+Math.ceil(count/grid.capacity)+' лист.':'';
           generate.disabled=!busy && (!count || count>200 || !valid());calibrate.disabled=busy||!valid();
         } catch(error) {summary.textContent='Проверьте набор';status.textContent=error.message;generate.disabled=true;}
         showQuality();refreshPreview();
@@ -481,6 +497,7 @@
           if(!closed) {
             generate.textContent='Скачать PDF';dialog.querySelectorAll('button,input,select').forEach(function (c) {c.disabled=false;});
             clear.disabled=!api.count();generate.disabled=!api.count()||!valid();previous.disabled=!sheet;
+            if(!api.count()&&download.hidden)generate.hidden=true;
             try {next.disabled=sheet>=Math.ceil(items().length/root.FSPaper.layout(catalog,currentOptions()).capacity)-1;} catch(error) {generate.disabled=true;}
             rows.forEach(function (row,id) {row.querySelector('.fs-print-stepper button:last-child').disabled=quantities[id]>=20;});
             showQuality();

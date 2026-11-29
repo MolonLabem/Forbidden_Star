@@ -1,0 +1,6 @@
+{
+  "files": ["page/index.html", "page/rules-reference.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

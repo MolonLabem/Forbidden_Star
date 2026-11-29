@@ -14,6 +14,7 @@
 
   var ACCENT = 'amber'; // amber | steel | crimson
   var DENSITY = 5;
+  var SEARCH_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>';
 
   function density() {
     var w = window.innerWidth || 1200;
@@ -117,7 +118,7 @@
     expansion: null, faction: null, category: 'combat',
     lb: null, lbFull: false,
     view: 'codex',
-    faqTopic: 'all', faqFaction: 'all', faqQuery: '', faqOpen: {},
+    faqTopic: 'all', faqFaction: 'all', faqQuery: '', faqOpen: {}, faqDocumentOpen: false,
     expOpen: null,
     cardQuery: '', cardScope: 'faction', faqContext: null,
     faqQuestion: null, settingsOpen: false, navOpen: false, faqNavOpen: false,
@@ -180,6 +181,18 @@
   var documentFeedbackText = '';
   function mountApp(app, searchMessage) {
     var root = document.getElementById('app');
+    var main = app.querySelector('main');
+    if (main) {
+      main.id = 'fs-main-content';
+      main.tabIndex = -1;
+      app.prepend(el('a', { class: 'fs-skip', href: '#fs-main-content', text: 'К основному содержанию',
+        onclick: function (event) {
+          event.preventDefault();
+          main.focus({ preventScroll: true });
+          main.scrollIntoView({ block: 'start' });
+        },
+      }));
+    }
     var scrollKey = JSON.stringify(routeKeys.map(function (key) { return state[key]; }));
     var keepScroll = root._fsScrollKey === scrollKey;
     var pageScroll = { x: window.scrollX, y: window.scrollY };
@@ -195,9 +208,13 @@
       var wrap = img.parentNode;
       ready._fsCard = img._fsCard;
       ready.alt = img.alt;
+      ['width', 'height'].forEach(function (name) {
+        if (img.hasAttribute(name)) ready.setAttribute(name, img.getAttribute(name));
+        else ready.removeAttribute(name);
+      });
       wrap.classList.replace('is-loading', 'is-ready');
       wrap.setAttribute('aria-busy', 'false');
-      if (isCardShaped(ready._fsCard)) wrap.style.aspectRatio = String(ready.naturalWidth / ready.naturalHeight);
+      setThumbnailRatio(wrap, ready._fsCard, ready.naturalWidth / ready.naturalHeight);
       img.replaceWith(ready);
     });
     var ae = document.activeElement, sel = null, focusId = ae && ae.id || (ae === document.body ? pendingFocusId : null);
@@ -403,7 +420,7 @@
     rememberCatalog();
     pendingQuestion = null;
     setState({ view: 'faq', faqQuery: '', faqTopic: 'all', faqQuestion: null, faqFaction: 'all',
-      faqContext: state.faction ? { exp: state.expansion, fac: state.faction } : null, lb: null });
+      faqContext: state.faction ? { exp: state.expansion, fac: state.faction } : null, settingsOpen: false, lb: null });
   }
 
   function comparisonLink() {
@@ -411,6 +428,7 @@
   }
 
   function openComparison(event) {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     if(event)event.preventDefault();
     rememberCatalog();
     setState({view:'compare',comparison:'visual',comparisonFaction:'all',lb:null,settingsOpen:false});
@@ -426,6 +444,7 @@
   }
 
   function renderSettings() {
+    var faq = state.view === 'faq';
     var mode = el('select', { id: 'fs-wording', onchange: function (e) {
       setTokenStyle(e.target.value);
     } }, [el('option', { value: 'images', text: 'Цветные' }), el('option', { value: 'icons', text: 'Чёрно-белые' })]);
@@ -437,11 +456,11 @@
     }));
     return el('details', { class: 'fs-settings', open: state.settingsOpen ? '' : null,
       ontoggle: function (e) { if(e.target.isConnected)state.settingsOpen = e.target.open; } }, [
-      el('summary', { class:'fs-mode-badge', title:'Вид карт', 'aria-label': 'Вид карт',
+      el('summary', { class:'fs-mode-badge', title: faq ? 'Вид жетонов' : 'Вид карт',
         // Native toggle events are queued; keep the state before an async redraw.
         onclick:function (e) {state.settingsOpen=!e.currentTarget.parentNode.open;}
       }, [
-        'Вид',
+        faq ? 'Жетоны' : 'Вид',
         el('span', { class: 'fs-settings-chevron', text: '▾', 'aria-hidden': 'true' }),
       ]),
       el('div', { class: 'fs-settings-panel' }, [
@@ -449,7 +468,7 @@
           el('label', { for: 'fs-wording', text: 'Жетоны' }), mode,
           el('details',{class:'fs-token-help'},[el('summary',{text:'Обозначения жетонов'}),legend]),
         ]),
-        el('label', { class: 'fs-resolution-option', title:'Больше деталей при увеличении карты' }, [input, ' HD карты']),
+        faq ? null : el('label', { class: 'fs-resolution-option', title:'Больше деталей при увеличении карты' }, [input, ' HD карты']),
       ]),
     ]);
   }
@@ -480,7 +499,7 @@
     nav.id = id;
     nav.classList.add('fs-mobile-nav');
     nav.classList.toggle('is-mobile-open', state[key]);
-    return el('button', { type: 'button', id: id + '-toggle', class: 'fs-mobile-nav-toggle',
+    return el('button', { type: 'button', id: id + '-toggle', class: 'fs-mobile-nav-toggle' + (id === 'catalog-navigation' && !state.faction ? ' is-initial' : ''),
       'aria-expanded': String(state[key]), 'aria-controls': id,
       'aria-label': id==='catalog-navigation' ? 'Выбрать фракцию'+(state.faction?'. Сейчас: '+facName(state.faction):'') : label,
       onclick: function (e) {
@@ -505,6 +524,9 @@
     var sheet = card.kind === 'sheet';
     var availableWidth = mobile ? window.innerWidth - 24 : (state.lbFull || sheet ? window.innerWidth - 192 : Math.min(1100, window.innerWidth - 192)) - (card.text && !sheet ? 304 : 0);
     var availableHeight = window.innerHeight - (mobile ? (state.lbFull ? 220 : 280) : (state.lbFull ? 128 : sheet ? 235 : 190));
+    if (mobile && !sheet && card.text && !state.lbFull) {
+      availableHeight = Math.min(availableHeight, Math.max(140, window.innerHeight * .40));
+    }
     var width = Math.max(1, Math.min(availableWidth, availableHeight * ratio, state.lbFull || ratio > 1 ? Infinity : 460));
     wrap.style.setProperty('--fs-lb-width', width + 'px');
     wrap.style.setProperty('--fs-lb-ratio', ratio);
@@ -544,6 +566,10 @@
     return window.FSCardRender.imageBlob(card.src,{onProgress:onProgress,signal:signal});
   }
 
+  function setThumbnailRatio(wrap, card, ratio) {
+    if (isCardShaped(card) && !wrap.classList.contains('fs-card--search')) wrap.style.aspectRatio = String(ratio);
+  }
+
   function prepareCard(img, card, modal) {
     img._fsCard = card;
     img._fsImageKey = JSON.stringify([card.src, card.kind, card.renderMode, card.artSrc, card.text, card.template, tokenStyle, useHighRes]);
@@ -551,8 +577,10 @@
     var wrap = img.parentNode;
     wrap.classList.add('is-loading');
     wrap.setAttribute('aria-busy', 'true');
-    if (!modal) wrap.setAttribute('aria-label', card.label);
-    if (!modal && isCardShaped(card)) wrap.style.aspectRatio = String(cardRatio(card));
+    if (!modal) {
+      if (!wrap.hasAttribute('aria-label')) wrap.setAttribute('aria-label', card.label);
+      setThumbnailRatio(wrap, card, cardRatio(card));
+    }
     var status = el('span', { class: 'fs-image-status', role: modal ? 'status' : null }, [
       el('span', { class:'fs-image-progress',role:'progressbar','aria-label':'Загрузка карточки','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0' }, [
         el('span', { class:'fs-image-spinner','aria-hidden':'true' }),
@@ -618,7 +646,7 @@
       var nativeRatio=img.naturalWidth/img.naturalHeight;
       img._fsCard.aspect=nativeRatio;
       if (!thumbnail) fitViewer(wrap, img._fsCard, nativeRatio);
-      else if(isCardShaped(img._fsCard))wrap.style.aspectRatio=String(nativeRatio);
+      else setThumbnailRatio(wrap, img._fsCard, nativeRatio);
       wrap.classList.remove('is-loading'); wrap.classList.add('is-ready');
       wrap.setAttribute('aria-busy', 'false');
       if (zoom) zoom.disabled = false;
@@ -753,7 +781,7 @@
       var from = Math.max(0, start - 45), to = Math.min(text.length, end + 85);
       if (from) { var space = text.indexOf(' ', from); if (space >= 0 && space < start) from = space + 1; }
       if (to < text.length) { var stop = text.lastIndexOf(' ', to); if (stop > end) to = stop; }
-      found = el('p', { class: 'fs-search-excerpt' }, [
+      found = el('span', { class: 'fs-search-excerpt' }, [
         (from ? '…' : '') + text.slice(from, start), el('mark', { text: text.slice(start, end) }),
         text.slice(end, to) + (to < text.length ? '…' : ''),
       ]);
@@ -891,10 +919,23 @@
     var target = returnFocus && returnFocus.isConnected ? returnFocus : document.querySelector('[data-card-id="' + returnCard + '"]');
     if (target) target.focus({ preventScroll: true });
   }
+  function focusCardText(panel) {
+    if (!panel) return;
+    panel.open = true;
+    var viewport = panel.parentElement;
+    viewport.scrollTop += panel.getBoundingClientRect().top - viewport.getBoundingClientRect().top - 4;
+    panel.querySelector('summary').focus({ preventScroll: true });
+  }
+
   function step(d) {
     if (!flat.length || state.lb === null) return;
+    var active = document.activeElement;
+    var reading = active?.closest('.fs-card-text');
+    var direction = active?.getAttribute('data-step');
     state.lb = (state.lb + d + flat.length) % flat.length;
     showLightbox();
+    if (reading) focusCardText(document.querySelector('.fs-lb .fs-card-text'));
+    else if (direction) document.querySelector('.fs-lb [data-step="' + direction + '"]')?.focus({ preventScroll: true });
     updateURL(true);
   }
 
@@ -936,7 +977,7 @@
   // Одна строка аккордеона — ответ скрыт/показан через CSS без перерисовки
   function faqItemNode(it) {
     var open = !!state.faqOpen[it.id];
-    var icon = el('span', { class: 'fs-faq-icon' + (open ? ' is-open' : '') });
+    var icon = el('span', { class: 'fs-faq-icon' + (open ? ' is-open' : ''), 'aria-hidden': 'true' });
     var headId = 'question-heading-' + it.id, answerId = 'answer-' + it.id;
     var head = el('button', { class: 'fs-faq-qbtn', id: headId,
       'aria-expanded': String(open), 'aria-controls': answerId, onclick: function (e) {
@@ -1024,7 +1065,7 @@
 
     var search = el('input', {
       class: 'fs-faq-search', type: 'search', value: state.faqQuery,
-      placeholder: 'Найти вопрос…', spellcheck: 'false', 'aria-label': 'Поиск по вопросам и ответам',
+      name: 'faqQ', autocomplete: 'off', placeholder: 'Найти вопрос…', spellcheck: 'false', 'aria-label': 'Поиск по вопросам и ответам',
       oninput: function (e) { setState({ faqQuery: e.target.value, faqQuestion: null }, true); },
     });
     var header = el('header', { class: 'fs-header fs-faq-header' }, [
@@ -1037,14 +1078,14 @@
       ]),
       el('div', { class: 'fs-header-spacer' }),
       el('div', { class: 'fs-faq-searchwrap' }, [
-        el('span', { class: 'fs-faq-searchicon', html: '&#9906;' }),
+        el('span', { class: 'fs-faq-searchicon', 'aria-hidden': 'true', html: SEARCH_ICON }),
         search,
       ]),
       el('div', { class: 'fs-header-spacer' }),
-      renderVersion(), renderSettings(),
+      renderSettings(),
     ]);
 
-    var topicsNav = el('nav', { class: 'fs-nav' },
+    var topicsNav = el('nav', { class: 'fs-nav', 'aria-label': 'Темы вопросов' },
       FAQ.navTopics.filter(function (t) { return faction === 'all' || t.key === 'all' || t.key === topic || counts[t.key]; }).map(function (t) {
         var active = topic === t.key;
         var cls = (t.kind === 'sub') ? ('fs-faq-subnav' + (active ? ' is-active' : ''))
@@ -1063,7 +1104,7 @@
     );
     var sidebar = el('aside', { class: 'fs-sidebar fs-scroll' }, [
       el('div', { class: 'fs-sidebar-label', text: 'Темы' }),
-      mobileNavigation(topicsNav, 'Темы FAQ', 'faqNavOpen', 'faq-navigation'),
+      mobileNavigation(topicsNav, topic === 'all' ? 'Темы FAQ' : faqTopicName(topic), 'faqNavOpen', 'faq-navigation'),
       el('button', { class: 'fs-mobile-back', text: 'К картам', onclick: backToCatalog }),
       topicsNav,
       el('div', { class: 'fs-sidebar-foot' }, [
@@ -1146,18 +1187,24 @@
       el('div', { class: 'fs-faq-hero' }, [
         el('h1', { class: 'fs-faq-title', text: hero.title || '' }),
         el('p', { class: 'fs-faq-blurb', text: hero.blurb || '' }),
-        el('div', { class: 'fs-faq-documents', role: 'group', 'aria-label': 'Официальный справочник на русском языке' }, [
-          el('a', { class: 'fs-faq-document', href: 'rules-reference.html',
-            target: '_blank', rel: 'noopener noreferrer', text: 'Открыть официальный справочник',
-            'aria-label': 'Открыть официальный справочник на русском языке (PDF, новая вкладка)' }),
-          el('a', { class: 'fs-faq-document', href: 'documents/forbidden-stars-rules-reference-ru.pdf',
-            download: 'Forbidden Stars - Справочник.pdf', text: 'Скачать официальный справочник · PDF, 61,3 МБ',
-            onclick: function () {
-              documentFeedbackText = 'Скачивание передано браузеру. Прогресс доступен в загрузках браузера.';
-              documentFeedback.textContent = documentFeedbackText;
-            } }),
+        el('details', { class: 'fs-faq-pdf', open: state.faqDocumentOpen ? '' : null,
+          ontoggle: function (event) {
+            if (event.target.isConnected) state.faqDocumentOpen = event.target.open;
+          },
+        }, [
+          el('summary', {}, ['Официальный справочник', el('span', { text: 'PDF · 61,3\u00a0МБ' })]),
+          el('div', { class: 'fs-faq-documents' }, [
+            el('a', { class: 'fs-faq-document', href: 'rules-reference.html',
+              target: '_blank', rel: 'noopener noreferrer', text: 'Открыть в новой вкладке' }),
+            el('a', { class: 'fs-faq-document', href: 'documents/forbidden-stars-rules-reference-ru.pdf',
+              download: 'Forbidden Stars - Справочник.pdf', text: 'Скачать PDF',
+              onclick: function () {
+                documentFeedbackText = 'Скачивание передано браузеру. Прогресс доступен в загрузках браузера.';
+                documentFeedback.textContent = documentFeedbackText;
+              } }),
+          ]),
+          documentFeedback,
         ]),
-        documentFeedback,
       ]),
       el('div', { class: 'fs-faq-content' }, [
         el('div', { class: 'fs-faq-filter' }, [el('label', { for: 'fs-faq-faction', text: 'Фракция' }), factionSelect]),
@@ -1201,14 +1248,13 @@
     var kinds={balance:'Изменение эффекта',restriction:'Ограничение',clarification:'Уточнение',level:'Командный уровень'};
     var children=[
       el('div',{class:'fs-compare-rowhead'},[
-        el('span',{class:'fs-compare-kicker',text:card.facName+' / '+card.catName}),
         el('h2',{id:title,text:card.label}),
+        el('p',{class:'fs-compare-context',text:card.facName+' · '+card.catName}),
       ]),
       change ? el('div',{class:'fs-compare-change'},[
         el('span',{class:'fs-compare-kind',text:kinds[change.kind]}),
         window.FSWord.append(el('p'),change.summary,tokenStyle),
       ]) : null,
-      pair,
     ];
     if(isRnb) {
       var texts=el('div',{class:'fs-compare-texts'});
@@ -1220,8 +1266,9 @@
         texts.appendChild(column);
       });
       children.push(el('details',{class:'fs-compare-rules'},[el('summary',{text:'Сравнить тексты'}),texts]));
-      children.push(el('a',{class:'fs-share',text:'Источник RNB ↗',href:variants[1].ruleSource,target:'_blank',rel:'noopener noreferrer'}));
     }
+    children.push(pair);
+    if (isRnb) children.push(el('a',{class:'fs-share',text:'Источник RNB ↗',href:variants[1].ruleSource,target:'_blank',rel:'noopener noreferrer'}));
     return el('article',{class:'fs-compare-row','aria-labelledby':title,'data-comparison-id':card.id},children);
   }
 
@@ -1238,20 +1285,26 @@
     var main=el('main',{class:'fs-compare-main fs-scroll'});
     app.appendChild(el('header',{class:'fs-header fs-compare-header'},[
       el('button',{type:'button',class:'fs-share',text:'К картам',onclick:backToCatalog}),
-      el('span',{class:'fs-brand-title',text:'FORBIDDEN STARS'}),renderVersion(),renderSettings(),
+      el('span',{class:'fs-brand-title',text:'FORBIDDEN STARS'}),renderSettings(),
     ]));
     var tabs=el('nav',{class:'fs-compare-tabs','aria-label':'Сравнение версий'});
-    [['visual','Классический → Обновлённый'],['rnb','Обновлённый → RNB']].forEach(function (tab) {
-      tabs.appendChild(el('a',{class:'fs-cat'+(state.comparison===tab[0]?' is-active':''),
+    [['visual','Оформление'],['rnb','Изменения правил']].forEach(function (tab) {
+      tabs.appendChild(el('a',{id:'comparison-'+tab[0],class:'fs-cat'+(state.comparison===tab[0]?' is-active':''),
         href:window.FSNav.write(Object.assign({},state,{view:'compare',comparison:tab[0]})),
         'aria-current':state.comparison===tab[0]?'page':null,
-        onclick:function (event) {event.preventDefault();setState({comparison:tab[0],lb:null});}
+        onclick:function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();setState({comparison:tab[0],lb:null});
+        }
       },tab[1]));
     });
     main.appendChild(el('div',{class:'fs-compare-intro'},[
       el('h1',{text:'Сравнение версий'}),tabs,
       el('p',{text:isRnb ? 'Обновлённые карты и RNB '+DATA.rnb.version+'.' : 'Оригинальные карты и обновлённое оформление. Правила одинаковые.'}),
-      el('p',{class:'fs-note',text:isRnb ? 'В списке — изменения правил, без переименований и разницы в переводе. Для The Dying Light используются обновлённые карты.' : 'Нажмите на карту, чтобы увеличить.'}),
+      isRnb ? el('details',{class:'fs-compare-notes'},[
+        el('summary',{text:'Что вошло в сравнение'}),
+        el('p',{class:'fs-note',text:'В списке — изменения правил, без переименований и разницы в переводе. Для The Dying Light используются обновлённые карты.'}),
+      ]) : el('p',{class:'fs-note',text:'Нажмите на карту, чтобы увеличить.'}),
     ]));
     if(!isRnb)main.appendChild(el('details',{class:'fs-compare-tokens'},[
       el('summary',{text:'Жетоны и кубы в тексте'}),
@@ -1354,6 +1407,13 @@
 
     var app = el('div', { class: 'fs-app', 'data-accent': ACCENT, 'data-display-mode':state.displayMode });
 
+    var scope = state.faction ? el('select', { id: 'fs-card-scope', class: 'fs-search-scope',
+      'aria-label': 'Область поиска', onchange: function (event) {
+        setState({ cardScope: event.target.value, lb: null });
+      },
+    }, [el('option', { value: 'faction', text: 'В фракции' }), el('option', { value: 'all', text: 'Везде' })]) : null;
+    if (scope) scope.value = state.cardScope;
+
     /* ---- Заголовок ---- */
     var header = el('header', { class: 'fs-header fs-faq-header fs-catalog-header' }, [
       el('button', { type: 'button', class: 'fs-brand fs-brand-link', title: 'На главную', onclick: goHome }, [
@@ -1368,17 +1428,13 @@
       ]),
       el('div', { class: 'fs-header-spacer' }),
       el('div', { class: 'fs-faq-searchwrap' + (state.faction ? ' fs-card-search' : '') }, [
-        el('span', { class: 'fs-faq-searchicon', html: '&#9906;' }),
+        el('span', { class: 'fs-faq-searchicon', 'aria-hidden': 'true', html: SEARCH_ICON }),
         el('input', {
           class: 'fs-faq-search', type: 'search', value: state.cardQuery,
-          placeholder: 'Найти карту…', spellcheck: 'false', 'aria-label': 'Поиск по названиям и тексту карточек',
+          name: 'q', autocomplete: 'off', placeholder: 'Найти карту…', spellcheck: 'false', 'aria-label': 'Поиск по названиям и тексту карточек',
           oninput: function (e) { setState({ cardQuery: e.target.value, lb: null }, true); },
         }),
-        state.faction ? el('button', { type: 'button', class: 'fs-search-scope', text: 'Везде',
-          'aria-label': 'Искать по всем фракциям', 'aria-pressed': String(state.cardScope === 'all'),
-          title: state.cardScope === 'all' ? 'Поиск по всем фракциям' : 'Поиск по фракции: ' + facName(state.faction),
-          onclick: function () { setState({ cardScope: state.cardScope === 'all' ? 'faction' : 'all', lb: null }); }
-        }) : null,
+        scope,
       ]),
       el('div', { class: 'fs-header-spacer' }),
     ]);
@@ -1387,7 +1443,7 @@
     var displayTools=window.FSPrint?window.FSPrint.controls(state.faction && !state.cardQuery.trim() ? state.expansion + '/' + state.faction : null):el('div',{class:'fs-print-tools'});
     header.appendChild(renderVersion());header.appendChild(renderSettings());header.appendChild(displayTools);
     if(state.displayMode==='rnb' && state.expansion==='dl')header.appendChild(el('span',{class:'fs-mode-fallback',role:'status',text:'Для The Dying Light показаны обновлённые карты.'}));
-    var libNav = el('nav', { class: 'fs-nav' },
+    var libNav = el('nav', { class: 'fs-nav', 'aria-label': 'База и дополнения' },
       DATA.expansions.map(function (e) {
         ensureFactions(e.key);
         var facs = DATA.factions[e.key] || [];
@@ -1446,7 +1502,7 @@
 
     var sidebar = el('aside', { class: 'fs-sidebar fs-scroll' }, [
       el('div', { class: 'fs-sidebar-label', text: 'База и дополнения' }),
-      mobileNavigation(libNav, state.faction ? facName(state.faction) : 'Фракции', 'navOpen', 'catalog-navigation'),
+      mobileNavigation(libNav, state.faction ? facName(state.faction) : 'Выбрать фракцию', 'navOpen', 'catalog-navigation'),
       libNav,
       el('div', { class: 'fs-sidebar-section fs-faq-section' }, [
         el('div', { class: 'fs-sidebar-label', text: 'Справочник' }),
@@ -1477,7 +1533,7 @@
       var match = function (c) {
         return window.FSWord.normalize([c.label, c.originalTitle || '', c.facName, c.expName].concat(c.text ? Object.values(c.text) : []).join(' ')).indexOf(q) >= 0;
       };
-      var sres = el('div', { class: 'fs-scrollarea fs-scroll' });
+      var sres = el('div', { class: 'fs-scrollarea fs-scroll fs-search-results' });
       var failed = [];
       var pending = false;
       var scoped = state.faction && state.cardScope !== 'all';
@@ -1497,31 +1553,30 @@
           var hits = collectFaction(e.key, f.key).filter(match);
           if (!hits.length) return;
           expCount += hits.length;
-          var grid = el('div', {
-            class: 'fs-grid',
-            style: 'grid-template-columns:repeat(' + cols + ', minmax(0, 280px));justify-content:start;',
-          }, hits.map(function (card) {
+          var list = el('div', { class: 'fs-search-list' }, hits.map(function (card) {
             card.index = flat.length; flat.push(card);
+            var detailsId = 'search-card-details-' + card.index;
             var btn = el('button', {
-              class: 'fs-card fs-card--search', title: card.label,
-              'data-card-id': card.src,
-              onclick: (function (idx) { return function () { openLb(idx); }; })(card.index),
-            }, [el('img', { alt: card.label, decoding: 'async' })]);
-            var imgEl = btn.querySelector('img');
-            prepareCard(imgEl, card);
-            if (window.FSPrint) window.FSPrint.decorateCard(btn, card);
-            return el('div', { class: 'fs-search-item' }, [
-              btn,
-              el('div', { class: 'fs-search-cap' }, [
-                el('span', { class: 'fs-search-cat', text: card.catName+(card.modeFallback?' · Обновлённый':'') }),
+              type: 'button', class: 'fs-card fs-card--search',
+              'data-card-id': card.src, 'aria-describedby': detailsId,
+              onclick: function () { openLb(card.index); },
+            }, [
+              el('img', { alt: '', decoding: 'async', width: '56', height: '81' }),
+              el('span', { class: 'fs-search-cap' }, [
                 el('span', { class: 'fs-search-name', text: card.label }),
+                el('span', { class: 'fs-search-details', id: detailsId }, [
+                  el('span', { class: 'fs-search-cat', text: card.catName + (card.modeFallback ? ' · Обновлённый' : '') }),
+                  effectSnippet(card, q),
+                ]),
               ]),
-              effectSnippet(card, q),
             ]);
+            prepareCard(btn.querySelector('img'), card);
+            if (window.FSPrint) window.FSPrint.decorateCard(btn, card);
+            return btn;
           }));
           facBlocks.push(el('div', { class: 'fs-faq-subsection' }, [
             el('div', { class: 'fs-faq-sublabel', text: facNameOf(e.key, f.key) }),
-            grid,
+            list,
           ]));
         });
         if (facBlocks.length) {
@@ -1580,16 +1635,8 @@
         main.appendChild(loadingState('Загрузка фракций…'));
       }
       else main.appendChild(el('div', { class: 'fs-empty' }, [
-        el('div', { class: 'fs-empty-glyph' }, [el('div', { class: 'ring' }), el('div', { class: 'core' })]),
-        el('div', { class: 'fs-empty-stack' }, [
-          el('h2', { text: 'Карты Forbidden Stars' }),
-          el('p', { text: 'Выберите фракцию или найдите карту по названию и тексту.' }),
-          el('button', { class: 'fs-empty-btn fs-mobile-only', text: 'Выбрать фракцию', onclick: function () {
-            state.navOpen = true; render();
-            var nav = document.getElementById('catalog-navigation');
-            if (nav) { nav.scrollIntoView({ block: 'nearest' }); nav.querySelector('button')?.focus({ preventScroll: true }); }
-          } }),
-        ]),
+        el('h1', { text: 'Карты Forbidden Stars' }),
+        el('p', { text: 'Выберите фракцию или найдите карту по названию и тексту.' }),
       ]));
       app.appendChild(header);
       app.appendChild(el('div', { class: 'fs-body' }, [sidebar, main]));
@@ -1603,8 +1650,9 @@
       setState({ category: DATA.categories[0].key });
       return;
     }
-    var cattabs = el('div', { class: 'fs-cattabs fs-scroll' },
-      DATA.categories.filter(function (c) { return c.key !== 'material' || hasMaterials; }).map(function (c) {
+    var categories = DATA.categories.filter(function (c) { return c.key !== 'material' || hasMaterials; });
+    var cattabs = el('nav', { class: 'fs-cattabs fs-scroll', 'aria-label': 'Разделы фракции' },
+      categories.map(function (c) {
         return el('button', {
           class: 'fs-cat' + (cat === c.key ? ' is-active' : ''), id: 'category-' + c.key,
           'aria-current': cat === c.key ? 'page' : null,
@@ -1613,13 +1661,27 @@
         });
       })
     );
-    main.appendChild(el('div', { class: 'fs-cattabs-wrap' }, [cattabs]));
+    var category = el('select', { id: 'fs-category-mobile', onchange: function (event) {
+      setState({ category: event.target.value, lb: null, cardQuery: '' });
+    } }, categories.map(function (c) {
+      return el('option', { value: c.key, text: catName(c.key) });
+    }));
+    category.value = cat;
+    main.appendChild(el('div', { class: 'fs-cattabs-wrap' }, [
+      cattabs,
+      el('div', { class: 'fs-category-mobile' }, [
+        el('label', { for: 'fs-category-mobile', text: 'Раздел' }), category,
+      ]),
+    ]));
 
     main.appendChild(el('div', { class: 'fs-breadcrumb' }, [
       el('div', { class: 'fs-bc-left' }, [
         el('span', { class: 'fs-bc-exp', text: expName(state.expansion) }),
         el('span', { class: 'fs-bc-sep', text: '/' }),
-        el('h1', { class: 'fs-bc-title', text: (facName(state.faction) || '…') + ' — ' + catName(cat) }),
+        el('h1', { class: 'fs-bc-title' }, [
+          facName(state.faction) || '…',
+          el('span', { class: 'fs-bc-category', text: ' — ' + catName(cat) }),
+        ]),
       ]),
       el('span', {
         class: 'fs-bc-total',
@@ -1777,7 +1839,7 @@
     prepareCard(imgEl, c, true);
     var textPanel = null;
     if (c.text) {
-      textPanel = el('details', { class: 'fs-card-text', open: !sheet ? '' : null }, [
+      textPanel = el('details', { id: 'fs-card-text', class: 'fs-card-text', open: !sheet ? '' : null }, [
         el('summary', { text: sheet ? 'Способности фракции' : 'Текст карточки' }),
         sheet ? null : el('h2', { text: c.text.title || c.label }),
       ]);
@@ -1792,7 +1854,7 @@
 
     var children = [
       el('button', {
-        class: 'fs-lb-nav', 'aria-label': 'Предыдущая карточка', html: '&lsaquo;',
+        class: 'fs-lb-nav', 'data-step': 'prev', 'aria-label': 'Предыдущая карточка', html: '&lsaquo;',
         onclick: function (e) { e.stopPropagation(); step(-1); },
       }),
       el('div', { class: 'fs-lb-content', onclick: function (e) { e.stopPropagation(); } }, [
@@ -1807,7 +1869,7 @@
         ]),
       ]), textPanel ]),
       el('button', {
-        class: 'fs-lb-nav', 'aria-label': 'Следующая карточка', html: '&rsaquo;',
+        class: 'fs-lb-nav', 'data-step': 'next', 'aria-label': 'Следующая карточка', html: '&rsaquo;',
         onclick: function (e) { e.stopPropagation(); step(1); },
       }),
       el('button', {
@@ -1825,13 +1887,16 @@
       el('button', { class: 'fs-lb-tool fs-lb-share', 'aria-label': 'Скопировать ссылку на карту',
         'data-tip': 'Скопировать ссылку на карту', html: '&#10697;',
         onclick: function (e) { e.stopPropagation(); copyCardLink(c); } }),
+      textPanel ? el('button', { type: 'button', class: 'fs-lb-text-jump', 'aria-controls': 'fs-card-text',
+        text: sheet ? 'Способности фракции' : 'Текст карточки', onclick: function () { focusCardText(textPanel); },
+      }) : null,
       el('div', { class: 'fs-lb-feedback', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }),
     ];
     children.push(el('button', {class:'fs-lb-tool fs-lb-zoom', 'aria-label':'Увеличить',
       'aria-pressed':'false','data-tip':'Увеличить',disabled:'',
       html:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6"/><path class="fs-zoom-plus" d="M10 7v6"/></svg>',
       onclick:function (e) {e.stopPropagation();toggleCardZoom();} }));
-    app.appendChild(el('div', { class: 'fs-lb' + (sheet ? ' fs-lb--sheet' : '') + (full ? ' is-fullscreen' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': c.label,
+    app.appendChild(el('div', { class: 'fs-lb' + (sheet ? ' fs-lb--sheet' : '') + (textPanel ? ' fs-lb--with-text' : '') + (full ? ' is-fullscreen' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': c.label,
       onclick: function (e) { if (e.target === e.currentTarget) closeLb(); } }, children));
     ensureFaq();
   }

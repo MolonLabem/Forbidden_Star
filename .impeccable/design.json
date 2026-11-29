@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T21:43:24.322682Z",
+  "title": "Design System: Forbidden Stars",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm charcoal",
+        "tonalRamp": [
+          "oklch(0.15 0.002 70)",
+          "oklch(0.25 0.003 70)",
+          "oklch(0.35 0.004 70)",
+          "oklch(0.45 0.005 70)",
+          "oklch(0.55 0.005 70)",
+          "oklch(0.68 0.005 70)",
+          "oklch(0.82 0.004 70)",
+          "oklch(0.95 0.001 70)"
+        ]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Dark umber",
+        "tonalRamp": [
+          "oklch(0.15 0.005 84)",
+          "oklch(0.25 0.008 84)",
+          "oklch(0.35 0.011 84)",
+          "oklch(0.45 0.014 84)",
+          "oklch(0.55 0.015 84)",
+          "oklch(0.68 0.015 84)",
+          "oklch(0.82 0.011 84)",
+          "oklch(0.95 0.004 84)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Charcoal panel",
+        "tonalRamp": [
+          "oklch(0.15 0.004 74)",
+          "oklch(0.25 0.006 74)",
+          "oklch(0.35 0.008 74)",
+          "oklch(0.45 0.010 74)",
+          "oklch(0.55 0.011 74)",
+          "oklch(0.68 0.011 74)",
+          "oklch(0.82 0.008 74)",
+          "oklch(0.95 0.003 74)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Warm gray line",
+        "tonalRamp": [
+          "oklch(0.15 0.007 75)",
+          "oklch(0.25 0.010 75)",
+          "oklch(0.35 0.014 75)",
+          "oklch(0.45 0.018 75)",
+          "oklch(0.55 0.019 75)",
+          "oklch(0.68 0.019 75)",
+          "oklch(0.82 0.014 75)",
+          "oklch(0.95 0.005 75)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm ivory",
+        "tonalRamp": [
+          "oklch(0.15 0.005 83)",
+          "oklch(0.25 0.008 83)",
+          "oklch(0.35 0.011 83)",
+          "oklch(0.45 0.014 83)",
+          "oklch(0.55 0.015 83)",
+          "oklch(0.68 0.015 83)",
+          "oklch(0.82 0.011 83)",
+          "oklch(0.95 0.004 83)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted stone",
+        "tonalRamp": [
+          "oklch(0.15 0.008 81)",
+          "oklch(0.25 0.012 81)",
+          "oklch(0.35 0.017 81)",
+          "oklch(0.45 0.021 81)",
+          "oklch(0.55 0.022 81)",
+          "oklch(0.68 0.022 81)",
+          "oklch(0.82 0.016 81)",
+          "oklch(0.95 0.006 81)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Table amber",
+        "tonalRamp": [
+          "oklch(0.15 0.042 80)",
+          "oklch(0.25 0.066 80)",
+          "oklch(0.35 0.090 80)",
+          "oklch(0.45 0.113 80)",
+          "oklch(0.55 0.120 80)",
+          "oklch(0.68 0.120 80)",
+          "oklch(0.82 0.088 80)",
+          "oklch(0.95 0.032 80)"
+        ]
+      },
+      "amber-ink": {
+        "role": "on-primary",
+        "displayName": "Dark amber ink",
+        "tonalRamp": [
+          "oklch(0.15 0.006 83)",
+          "oklch(0.25 0.009 83)",
+          "oklch(0.35 0.012 83)",
+          "oklch(0.45 0.015 83)",
+          "oklch(0.55 0.016 83)",
+          "oklch(0.68 0.016 83)",
+          "oklch(0.82 0.012 83)",
+          "oklch(0.95 0.004 83)"
+        ]
+      },
+      "status-ink": {
+        "role": "neutral",
+        "displayName": "Warm status ink",
+        "tonalRamp": [
+          "oklch(0.15 0.005 83)",
+          "oklch(0.25 0.008 83)",
+          "oklch(0.35 0.011 83)",
+          "oklch(0.45 0.013 83)",
+          "oklch(0.55 0.014 83)",
+          "oklch(0.68 0.014 83)",
+          "oklch(0.82 0.010 83)",
+          "oklch(0.95 0.004 83)"
+        ]
+      },
+      "document-amber": {
+        "role": "primary",
+        "displayName": "Document amber",
+        "tonalRamp": [
+          "oklch(0.15 0.043 77)",
+          "oklch(0.25 0.068 77)",
+          "oklch(0.35 0.092 77)",
+          "oklch(0.45 0.116 77)",
+          "oklch(0.55 0.123 77)",
+          "oklch(0.68 0.123 77)",
+          "oklch(0.82 0.090 77)",
+          "oklch(0.95 0.033 77)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Reference heading",
+        "purpose": "Page and section hierarchy"
+      },
+      "body": {
+        "displayName": "Rules text",
+        "purpose": "Long answers and reading"
+      },
+      "label": {
+        "displayName": "Catalog metadata",
+        "purpose": "Counts and small labels"
+      }
+    },
+    "shadows": [
+      {
+        "name": "settings-menu",
+        "value": "0 12px 36px #000a",
+        "purpose": "Separate the menu from navigation"
+      },
+      {
+        "name": "card-viewer",
+        "value": "0 40px 90px -25px #000",
+        "purpose": "Separate the card from the scrim"
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "150ms ease",
+        "purpose": "Control state transitions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-sidebar",
+        "value": "900px"
+      },
+      {
+        "name": "stacked-catalog",
+        "value": "720px"
+      },
+      {
+        "name": "stacked-print",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Faction choice",
+      "kind": "button",
+      "refersTo": "faction-choice",
+      "description": "Action to open the faction list.",
+      "html": "<button class=\"ds-faction-choice\">Выбрать фракцию</button>",
+      "css": ".ds-faction-choice{background:var(--fs-accent,oklch(0.80 0.12 80));color:var(--fs-accent-fg,#1c1810);border:1px solid transparent;border-radius:8px;min-height:44px;padding:9px 11px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}.ds-faction-choice:hover{opacity:.9}.ds-faction-choice:focus-visible{outline:2px solid var(--fs-accent,oklch(0.80 0.12 80));outline-offset:3px}"
+    },
+    {
+      "name": "Document link",
+      "kind": "button",
+      "description": "Outlined link to open or download a document.",
+      "html": "<a class=\"ds-document\" href=\"#rules\">Открыть справочник</a>",
+      "css": ".ds-document{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:1px solid #514b40;border-radius:6px;padding:10px 14px;background:#221f1a;color:var(--fs-accent,#d8a657);font:13px/1.4 'IBM Plex Sans',sans-serif;text-decoration:none}.ds-document:hover{border-color:var(--fs-accent,#d8a657);background:#2c2925}.ds-document:focus-visible{outline:2px solid var(--fs-accent,oklch(0.80 0.12 80));outline-offset:3px}"
+    },
+    {
+      "name": "Search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Search for a card or rules answer.",
+      "html": "<div class=\"ds-search\"><span aria-hidden=\"true\">⚲</span><input type=\"search\" placeholder=\"Найти карту…\" aria-label=\"Поиск по картам\"></div>",
+      "css": ".ds-search{position:relative}.ds-search span{position:absolute;top:9px;left:12px;color:#857f74}.ds-search input{min-height:38px;padding:9px 13px 9px 32px;border:1px solid #2c2925;border-radius:9px;background:#1d1b18;color:#ece8e1;font:13px 'IBM Plex Sans',sans-serif}.ds-search input:focus-visible{outline:2px solid var(--fs-accent,oklch(0.80 0.12 80));outline-offset:3px}"
+    },
+    {
+      "name": "Current tab",
+      "kind": "nav",
+      "description": "Amber underline identifies the current category.",
+      "html": "<button class=\"ds-tab\" aria-pressed=\"true\">Боевые карты</button>",
+      "css": ".ds-tab{border:0;border-bottom:2px solid var(--fs-accent,#d8a657);padding:13px 15px;background:transparent;color:#f3efe8;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}.ds-tab:hover{color:#fff}.ds-tab:focus-visible{outline:2px solid var(--fs-accent,#d8a657);outline-offset:3px}"
+    },
+    {
+      "name": "FAQ question",
+      "kind": "card",
+      "refersTo": "question",
+      "description": "Question disclosure using layout and border treatment from the rules list.",
+      "html": "<details class=\"ds-question\"><summary>Порядок разрешения эффектов</summary><p>Ответ раскрывается под вопросом.</p></details>",
+      "css": ".ds-question{border:1px solid #2c2925;border-radius:8px;background:#1a1815;color:#ece8e1;font:15px/1.65 'IBM Plex Sans',sans-serif}.ds-question summary{padding:17px 19px;font-weight:600;cursor:pointer}.ds-question[open],.ds-question:hover{border-color:#8a6b37}.ds-question summary:focus-visible{outline:2px solid var(--fs-accent,oklch(0.80 0.12 80));outline-offset:-3px}.ds-question p{margin:0;padding:0 19px 17px}"
+    },
+    {
+      "name": "Official PDF download",
+      "kind": "button",
+      "refersTo": "pdf-download",
+      "description": "Primary action in the standalone rules PDF reader.",
+      "html": "<a class=\"ds-pdf-download\" href=\"#rules\">Скачать PDF</a>",
+      "css": ".ds-pdf-download{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1px solid #d8a657;border-radius:6px;background:#d8a657;color:#1c1810;font:600 13px/1.4 'IBM Plex Sans',sans-serif;text-decoration:none}.ds-pdf-download:hover{background:#e9bd77}.ds-pdf-download:focus-visible{outline:2px solid #d8a657;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dark rules reference",
+    "overview": "Quiet controls keep cards and rulings in the foreground.",
+    "keyCharacteristics": [
+      "Warm charcoal and restrained borders.",
+      "Amber for focus, current choices, and primary actions.",
+      "Original card artwork and Russian rules text."
+    ],
+    "dos": [
+      "Do show keyboard focus and label essential actions.",
+      "Do preserve card proportions and rules reading order."
+    ],
+    "donts": [
+      "Don't use faction colors as controls.",
+      "Don't use game fonts for interface labels."
+    ]
+  }
+}

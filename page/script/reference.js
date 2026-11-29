@@ -9,6 +9,7 @@
   var cancel = document.getElementById('reference-cancel');
   var retry = document.getElementById('reference-retry');
   var viewer = document.getElementById('reference-viewer');
+  var state = document.getElementById('reference-state');
   var generation = 0, current = null, objectURL = null;
 
   function size(bytes) { return (bytes / 1048576).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' МБ'; }
@@ -36,6 +37,9 @@
     }
     var chunks = [], reader;
     var retryHadFocus = document.activeElement === retry;
+    state.classList.remove('is-viewing');
+    status.classList.remove('fs-sr-only');
+    detail.hidden = false;
     status.textContent = 'Загрузка справочника…';
     status.setAttribute('role', 'status');
     retry.hidden = true;
@@ -84,7 +88,9 @@
       if (navigator.pdfViewerEnabled === false) {
         detail.textContent = 'Браузер не поддерживает просмотр PDF. Нажмите «Скачать PDF», чтобы открыть файл на устройстве.';
       } else {
-        detail.textContent = 'Ниже — просмотр PDF. Если документ не отображается, скачайте его по ссылке выше.';
+        state.classList.add('is-viewing');
+        status.classList.add('fs-sr-only');
+        detail.hidden = true;
         var frame = document.createElement('iframe');
         frame.title = 'Официальный справочник Forbidden Stars на русском языке';
         frame.src = objectURL;
