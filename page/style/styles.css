@@ -747,7 +747,8 @@ body {
 @keyframes fsexpand { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ---- адаптивность ---- */
-.fs-mobile-nav-toggle, .fs-mobile-back, @media (min-width: 721px) and (max-width: 1050px) {
+.fs-mobile-nav-toggle, .fs-mobile-back { display: none; }
+@media (min-width: 721px) and (max-width: 1050px) {
   .fs-header { gap: 12px; padding: 0 16px; }
   .fs-brand { gap: 8px; }
   .fs-brand-title { font-size: 14px; letter-spacing: .12em; }
