@@ -340,6 +340,14 @@ body {
 
 /* ---- результаты поиска карточек ---- */
 .fs-search-results { width: 100%; }
+.fs-search-feedback {
+  display: flex; flex-wrap: wrap; align-items: center; flex-shrink: 0;
+  gap: 8px 12px; padding: 8px 26px 2px;
+  color: var(--fs-muted); font-size: 14px; line-height: 1.5;
+}
+.fs-search-feedback p { margin: 0; }
+.fs-search-feedback .fs-bc-total { color: var(--fs-text); font: inherit; }
+.fs-search-feedback button { min-height: 44px; }
 .fs-search-list { display: grid; gap: 8px; max-width: 720px; }
 .fs-search-results .fs-faq-catblock { max-width: 720px; gap: 10px; margin-bottom: 26px; }
 .fs-search-results .fs-faq-cathead { font-size: 19px; margin-block: 0; }
@@ -786,6 +794,7 @@ body {
   .fs-sidebar-section.fs-faq-section { display: flex; gap: 4px; margin-top: 0; order: 2; }
   .fs-faq-section > .fs-fac { width: auto; padding: 8px; gap: 7px; font-size: 13px; }
   .fs-scrollarea { overflow-y: visible; padding: 18px 16px 36px; }
+  .fs-search-feedback { padding-inline: 16px; }
   .fs-header { position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto auto; height: auto; gap: 8px; padding: 12px; }
   .fs-brand { grid-column: 1; grid-row: 1; gap: 8px; min-height: 44px; }
   .fs-brand { min-width: 0; flex-shrink: 1; }
