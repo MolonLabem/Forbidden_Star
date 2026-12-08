@@ -1589,27 +1589,36 @@
           ].concat(facBlocks)));
         }
       });
+      var resultCount = flat.length + ' ' + ruPlural(flat.length, 'результат', 'результата', 'результатов');
+      var incomplete = failed.length > 0;
+      var incompleteMessage = 'Часть карточек недоступна.';
+      var shownCount = 'Показано ' + flat.length;
+      var searchTitle = el('h1', { id: 'fs-card-search-title', tabindex: '-1', class: 'fs-bc-title', text: 'Поиск: «' + state.cardQuery + '»' });
       main.appendChild(el('div', { class: 'fs-breadcrumb' }, [
         el('div', { class: 'fs-bc-left' }, [
           el('span', { class: 'fs-bc-exp', text: scoped ? facName(state.faction) : 'Все фракции' }),
           el('span', { class: 'fs-bc-sep', text: '/' }),
-          el('h1', { class: 'fs-bc-title', text: 'Поиск: «' + state.cardQuery + '»' }),
+          searchTitle,
         ]),
-        el('span', { class: 'fs-bc-total', text: pending ? (flat.length ? 'Найдено ' + flat.length + ' · поиск продолжается…' : 'Идёт поиск…') : flat.length + ' ' + ruPlural(flat.length, 'результат', 'результата', 'результатов') }),
+        !incomplete && (!pending || flat.length > 0) && el('span', { class: 'fs-bc-total', text: pending ? shownCount : resultCount }),
       ]));
       main.setAttribute('aria-busy', String(pending));
-      if (pending) main.appendChild(loadingState('Поиск карточек…'));
-      if (failed.length) {
-        sres.appendChild(loadError('Не все данные карточек загружены. Результаты поиска могут быть неполными.', function () {
-          failed.forEach(function (f) {
-            if (!f.fac) { delete DATA.errors['fac:' + f.exp]; ensureFactions(f.exp); return; }
-            delete DATA.errors['man:' + f.exp + '/' + f.fac];
-            ensureManifest(f.exp, f.fac);
-          });
-          render();
-        }));
+      if (incomplete) {
+        main.appendChild(el('div', { class: 'fs-search-feedback' }, [
+          el('p', {}, [el('span', { class: 'fs-bc-total', text: shownCount }), '. ' + incompleteMessage]),
+          el('button', { id: 'fs-card-search-retry', type: 'button', class: 'fs-empty-btn', text: 'Повторить загрузку', onclick: function () {
+            failed.forEach(function (f) {
+              if (!f.fac) { delete DATA.errors['fac:' + f.exp]; ensureFactions(f.exp); return; }
+              delete DATA.errors['man:' + f.exp + '/' + f.fac];
+              ensureManifest(f.exp, f.fac);
+            });
+            render();
+            document.getElementById(searchTitle.id).focus({ preventScroll: true });
+          }}),
+        ]));
       }
-      if (!flat.length && !failed.length && !pending) {
+      if (pending) main.appendChild(loadingState('Поиск карточек…'));
+      if (!flat.length && !incomplete && !pending) {
         sres.appendChild(el('div', { class: 'fs-search-empty' }, [
           el('h2',{text:'Карты не найдены'}),
           el('p',{text:'Попробуйте другое название или слово из текста карты.'}),
@@ -1622,8 +1631,8 @@
       app.appendChild(header);
       app.appendChild(el('div', { class: 'fs-body' }, [sidebar, main]));
       var searchMessage = pending ? 'Поиск карточек…' : 'По запросу «' + state.cardQuery.trim() + '»: '
-        + flat.length + ' ' + ruPlural(flat.length, 'результат', 'результата', 'результатов') + '.'
-        + (failed.length ? ' Часть карточек не загружена.' : '');
+        + (incomplete ? shownCount.toLowerCase() : resultCount) + '.';
+      if (incomplete) searchMessage += ' ' + incompleteMessage;
       mountApp(app, searchMessage);
       return;
     }
