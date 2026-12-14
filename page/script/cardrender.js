@@ -94,7 +94,8 @@
     foregroundDecoSrcPx:     28,
     iconSizeRatio:           0.097,
     iconSpacingRatio:        0.011,
-    iconX:                   0.0552,
+    iconCenterX:             0.11,
+    framedIconCenterX:       0.1037,
     iconStartY:              0.242,
   };
 
@@ -984,7 +985,7 @@
     if(data.template?.nativeCombatArea)return drawPreparedCombat(data,ctx);
     var cw = canvasSize(ctx).width, ch = canvasSize(ctx).height;
     var iconSz = cw * COMBAT_LAYOUT.iconSizeRatio, iconSp = cw * COMBAT_LAYOUT.iconSpacingRatio;
-    var iconXPos = cw * COMBAT_LAYOUT.iconX, iconStartYPos = ch * COMBAT_LAYOUT.iconStartY;
+    var iconStartYPos = ch * COMBAT_LAYOUT.iconStartY;
     var iconChars = String(data.icons || '').split('').map(function (c) { return iconMap[c.toUpperCase()]; }).filter(Boolean);
     // Faction-wide references have explicit bounds with no baked symbols.
     var frame=data.template?.frame;
@@ -1007,15 +1008,16 @@
     drawEnhancedArtwork(ctx,[0,0,picture.width,picture.height],[0,0,cw,ch]);
     drawLabel(ctx,data.title||'',{box:combatTitleField(picture)},'title');
     var bottomH = drawCombatEffects(data, ctx, resources.slice(1, 4), null,picture,resources[4]);
-    // Five-symbol Base/GiF cards use the same rail and icon assets as SoW.
+    // Base/GiF reference frames have a rail slightly farther left than SoW.
+    var railCenter = cw * (frame ? COMBAT_LAYOUT.framedIconCenterX : COMBAT_LAYOUT.iconCenterX);
     // Fit a longer stack above both the rail cap and the measured effect panels.
     var panels = ctx.fsCombatPanels;
     var panelTop = panels ? (panels.general || panels.unit).topPx : ch;
     var stackHeight = iconImgs.length * iconSz + Math.max(0, iconImgs.length - 1) * iconSp;
     var railBottom = Math.min(ch * (iconImgs.length > 4 ? 0.54 : 0.56), panelTop - ch * 0.01);
     var iconScale = stackHeight ? Math.min(1, (railBottom - iconStartYPos) / stackHeight) : 1;
-    iconXPos += (iconSz - iconSz * iconScale) / 2;
     iconSz *= iconScale; iconSp *= iconScale;
+    var iconXPos = railCenter - iconSz / 2;
     ctx.fsCombatIcons = [];
     var iy = iconStartYPos;
     for (var i = 0; i < iconImgs.length; i++) {
