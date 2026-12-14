@@ -223,7 +223,23 @@
       "Победа логики: Верующих в противоестественную силу варпа следует подчинить стальной незыблемости логики. Докажи превосходство машины.",
       "Вечная машина: Позаботься о священных машинах Омниссии и восстанови их израненные тела, чтобы они вечно преследовали врага."
     ],
-    "layout": "sow"
+    "layout": "sow",
+    "updated": {
+      "front": {
+        "picture": "factions/sow/adeptusmechanicus/faction_card/fv-front.webp",
+        "preview": "factions/sow/adeptusmechanicus/faction_card/fv-front-preview.webp"
+      },
+      "back": {
+        "picture": "factions/sow/adeptusmechanicus/faction_card/fv-back.webp",
+        "preview": "factions/sow/adeptusmechanicus/faction_card/fv-back-preview.webp"
+      },
+      "abilities": [
+        {
+          "title": "Мобильная Промышленность",
+          "text": "Во время выполнения Приказа Доминирования вы можете переместить 1 вашу фабрику из активной системы в дружественный или неконтролируемый мир либо в активной, либо в соседней системе, как если бы это был наземный отряд."
+        }
+      ]
+    }
   },
   "componentsText": {
     "faction_card/card.jpg": {

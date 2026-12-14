@@ -1756,6 +1756,10 @@
     options = options || {};
     var sheet=card.kind==='sheet';
     var blobOutput=!!options.blob && !options.strict;
+    var printedSide=sheet && card.renderMode==='raster' && card.artSrc && !card.text?.crop;
+    if(printedSide && blobOutput) {
+      return imageBlob(options.preview && card.template?.preview || card.artSrc,options);
+    }
     var preview=options.preview && !options.strict && sheet && card.renderMode!=='raster' && card.template?.preview;
     // A smaller background must not change native logical coordinates or text wrapping.
     if(preview)card=Object.assign({},card,{template:Object.assign({},card.template,{picture:preview.picture})});
@@ -1768,7 +1772,7 @@
       if(combatPreview.artwork && !card.artSrc)template.artwork=Object.assign({},template.artwork,{src:combatPreview.artwork});
       card=Object.assign({},card,{template:template});
     }
-    if(sheet){
+    if(sheet && !printedSide){
       // Correct the source's proportions before drawing translated glyphs.
       // Explicit dimensions are bounds; a sheet always keeps its common shape.
       var ratio=SHEET_SIZE.width/SHEET_SIZE.height;
@@ -1781,7 +1785,10 @@
     }
     if(card.renderMode==='raster')return withImageProgress(sourceInfo(card).then(function (source) {
       if(!sheet&&!card.text?.crop)return blobOutput?source.picture.fsBlob:card.artSrc || card.src;
-      fitSheet(source);
+      if(printedSide){
+        var scale=Math.min(width/source.width,height?height/source.height:Infinity);
+        width=Math.round(source.width*scale);height=Math.round(source.height*scale);
+      }else fitSheet(source);
       if(sheet&&(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width>16384||height>16384))throw new Error('Некорректный размер изображения листа');
       var canvas=document.createElement('canvas');canvas.width=sheet?width:source.width;canvas.height=sheet?height:source.height;
       canvas.getContext('2d').drawImage(source.picture,source.x,source.y,source.width,source.height,0,0,canvas.width,canvas.height);

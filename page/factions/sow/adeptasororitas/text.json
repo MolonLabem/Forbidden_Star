@@ -223,7 +223,23 @@
       "Семена раздора: Лживые языки нашёптывают богохульства благочестивым, изнутри подтачивая веру. Пусть пламя чистоты пожрёт их ложь.",
       ""
     ],
-    "layout": "sow"
+    "layout": "sow",
+    "updated": {
+      "front": {
+        "picture": "factions/sow/adeptasororitas/faction_card/fv-front.webp",
+        "preview": "factions/sow/adeptasororitas/faction_card/fv-front-preview.webp"
+      },
+      "back": {
+        "picture": "factions/sow/adeptasororitas/faction_card/fv-back.webp",
+        "preview": "factions/sow/adeptasororitas/faction_card/fv-back-preview.webp"
+      },
+      "abilities": [
+        {
+          "title": "Ритуал Вечного Крестового Похода",
+          "text": "Во время выполнения Приказа Доминирования вы можете купить одну постройку и разместить её в дружественном мире в активной системе."
+        }
+      ]
+    }
   },
   "componentsText": {
     "faction_card/card.jpg": {

@@ -193,7 +193,17 @@
         "text": "Во время выполнения Приказа Доминирования в системе, которая содержит хотя бы один из ваших недеморализованных кораблей, вы можете получить 1 жетон подкрепления за каждый неконтролируемый или вражеский мир в активной системе. Затем вы можете взять один из ваших кораблей из любой пустоты и разместить его в дружественной пустоте в активной системе."
       }
     ],
-    "source": "factions/sow/darkeldar/faction_card/card.jpg"
+    "source": "factions/sow/darkeldar/faction_card/card.jpg",
+    "updated": {
+      "front": {
+        "picture": "factions/sow/darkeldar/faction_card/fv-front.webp",
+        "preview": "factions/sow/darkeldar/faction_card/fv-front-preview.webp"
+      },
+      "back": {
+        "picture": "factions/sow/darkeldar/faction_card/fv-back.webp",
+        "preview": "factions/sow/darkeldar/faction_card/fv-back-preview.webp"
+      }
+    }
   },
   "componentsText": {
     "faction_card/card.jpg": {

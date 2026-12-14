@@ -25,6 +25,19 @@
   }
   function apply(card,value,data) {
     var mode=normalize(value),result=Object.assign({},card,{displayMode:mode,renderMode:'composite'});
+    var updated=card.text?.sheet?.updated;
+    if(mode==='updated' && card.kind==='sheet' && updated) {
+      // Each localized side is already trimmed and printed. Keep src for shared links.
+      var side=updated[card.text.side];
+      result.renderMode='raster';
+      result.artSrc=side.picture;
+      result.template={preview:side.preview};
+      result.text=Object.assign({},card.text,{crop:null});
+      if(updated.abilities) {
+        result.text.sheet=Object.assign({},card.text.sheet,{abilities:updated.abilities});
+        result.text.general=updated.abilities.map(function(a){return a.title+': '+a.text;}).join(' *newpara* ');
+      }
+    }
     if(mode==='classic' && card.nativeText!==false)result.renderMode='raster';
     if(mode!=='rnb')return result;
     if(!data || data.schemaVersion!==1 || !data.cards || !data.factions)throw new Error('Не загружены правила RNB');

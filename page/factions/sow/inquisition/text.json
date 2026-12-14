@@ -222,7 +222,23 @@
       "Дикая охота: Грозовой шторм охватил всю планету, выдавая присутствие псайкера уровня Альфа-плюс. Настало время охоты на ведьм, где смерть может оказаться слишком мягким исходом.",
       "Угроза варп-разлома: Нас призвали остановить разлом в царство самого Бога Крови. Бедствию будет дан ответ — сколько бы крови ни пролилось на этом поле боя."
     ],
-    "layout": "sow"
+    "layout": "sow",
+    "updated": {
+      "front": {
+        "picture": "factions/sow/inquisition/faction_card/fv-front.webp",
+        "preview": "factions/sow/inquisition/faction_card/fv-front-preview.webp"
+      },
+      "back": {
+        "picture": "factions/sow/inquisition/faction_card/fv-back.webp",
+        "preview": "factions/sow/inquisition/faction_card/fv-back-preview.webp"
+      },
+      "abilities": [
+        {
+          "title": "Глубочайший Ужас",
+          "text": "Во время выполнения Приказа Доминирования вы можете деморализовать 1 Штурмовика в активной системе, чтобы деморализовать 1 вражеский наземный отряд с командным уровнем 2 или ниже в активной или соседней системе."
+        }
+      ]
+    }
   },
   "componentsText": {
     "faction_card/card.jpg": {
