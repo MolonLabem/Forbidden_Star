@@ -174,7 +174,8 @@
     });
   }
   async function front(card,catalog,style,signal) {
-    var native=await waitForExport(image(card.artSrc||card.src),signal),source=await waitForExport(image(card.renderMode==='raster'?card.src:card.artSrc||card.template?.picture||card.src),signal);
+    var native=await waitForExport(image(card.artSrc||card.src),signal);
+    var source=card.renderMode==='raster'?native:await waitForExport(image(card.artSrc||card.template?.picture||card.src),signal);
     var size=dimensions(catalog.widthMm,catalog.heightMm,catalog.dpi,source.naturalWidth,source.naturalHeight);
     if(card.renderMode==='raster') {
       var canvas=document.createElement('canvas');canvas.width=size.width;canvas.height=size.height;

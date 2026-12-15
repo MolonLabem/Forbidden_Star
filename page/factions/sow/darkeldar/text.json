@@ -468,7 +468,10 @@
             0.14,
             0.7973568281938326,
             0.6761648177496038
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/s3.png"
+          }
         }
       },
       "group": "starter",
@@ -546,7 +549,10 @@
             0.14,
             0.7973568281938326,
             0.5747385103011093
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t0_1.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -572,7 +578,10 @@
             0.14,
             0.7951541850220264,
             0.6254516640253566
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t0_2.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -624,7 +633,10 @@
             0.14,
             0.7973568281938326,
             0.6825039619651347
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t0_4.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -650,7 +662,10 @@
             0.14,
             0.7973568281938326,
             0.7110301109350238
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t2_1.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -676,7 +691,11 @@
             0.14,
             0.7973568281938326,
             0.5367036450079239
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t2_2.png",
+            "title": "Наслаждение пытками"
+          }
         }
       },
       "group": "upgrade-2",
@@ -702,7 +721,10 @@
             0.14,
             0.7973568281938326,
             0.5493819334389857
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t2_3.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -728,7 +750,10 @@
             0.14,
             0.7973568281938326,
             0.6000950871632329
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t3_1.png"
+          }
         }
       },
       "group": "upgrade-3",
@@ -754,7 +779,10 @@
             0.14,
             0.7951541850220264,
             0.6729952456418383
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/combat/t3_2.png"
+          }
         }
       },
       "group": "upgrade-3",
@@ -803,7 +831,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/orders/o_3.png"
+          }
+        }
       },
       "text": {
         "title": "Паутина страданий",
@@ -864,7 +897,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/events/e_2.png"
+          }
+        }
       },
       "text": {
         "title": "Генератор теневого поля",
@@ -880,7 +918,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/darkeldar/classic/events/e_3.png"
+          }
+        }
       },
       "text": {
         "title": "Праздник кровопролития",

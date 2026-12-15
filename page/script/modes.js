@@ -38,7 +38,19 @@
         result.text.general=updated.abilities.map(function(a){return a.title+': '+a.text;}).join(' *newpara* ');
       }
     }
-    if(mode==='classic' && card.nativeText!==false)result.renderMode='raster';
+    if(mode==='classic') {
+      var classic=card.template?.classic;
+      if(classic || card.nativeText!==false)result.renderMode='raster';
+      if(classic) {
+        // Preserve the original route and print ID even when the printed title differs.
+        result.artSrc=classic.picture;
+        if(classic.title) {
+          result.originalTitle=card.title;
+          result.title=result.label=classic.title;
+          result.text=Object.assign({},card.text,{title:classic.title});
+        }
+      }
+    }
     if(mode!=='rnb')return result;
     if(!data || data.schemaVersion!==1 || !data.cards || !data.factions)throw new Error('Не загружены правила RNB');
     var faction=data.factions[card.factionId];

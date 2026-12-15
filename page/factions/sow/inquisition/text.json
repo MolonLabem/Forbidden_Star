@@ -380,7 +380,10 @@
             0.14,
             0.7973568281938326,
             0.49708399366085576
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/s2.png"
+          }
         }
       },
       "group": "starter",
@@ -432,7 +435,10 @@
             0.14,
             0.7973568281938326,
             0.5874167987321711
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/s4.png"
+          }
         }
       },
       "group": "starter",
@@ -469,7 +475,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "combat"
+        "profile": "combat",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t0_1.png"
+          }
+        }
       },
       "group": "upgrade-1",
       "text": {
@@ -494,7 +505,10 @@
             0.14,
             0.7973568281938326,
             0.6254516640253566
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t0_2.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -520,7 +534,10 @@
             0.14,
             0.7973568281938326,
             0.5985103011093502
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t0_3.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -557,7 +574,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "combat"
+        "profile": "combat",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t2_1.png"
+          }
+        }
       },
       "group": "upgrade-2",
       "text": {
@@ -582,7 +604,10 @@
             0.14,
             0.7973568281938326,
             0.6127733755942948
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t2_2.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -660,7 +685,11 @@
             0.14,
             0.7973568281938326,
             0.5113470681458003
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/combat/t3_2.png",
+            "title": "Удар в глубину"
+          }
         }
       },
       "group": "upgrade-3",
@@ -679,7 +708,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/orders/o_1.png"
+          }
+        }
       },
       "text": {
         "title": "Страшный приговор",
@@ -694,7 +728,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/orders/o_2.png"
+          }
+        }
       },
       "text": {
         "title": "Очистить стяги",
@@ -709,7 +748,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/orders/o_3.png"
+          }
+        }
       },
       "text": {
         "title": "Знаки откровений",
@@ -724,7 +768,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/orders/o_4.png"
+          }
+        }
       },
       "text": {
         "title": "Ужасный удар",
@@ -739,7 +788,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/orders/o_5.png"
+          }
+        }
       },
       "text": {
         "title": "Неизбежная казнь",
@@ -754,7 +808,13 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/events/e_1.png",
+            "title": "Триумфальный отход"
+          }
+        }
       },
       "text": {
         "title": "Насильственное изъятие",
@@ -786,7 +846,13 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/events/e_3.png",
+            "title": "Наёмные головорезы"
+          }
+        }
       },
       "text": {
         "title": "Наемные головорезы",
@@ -818,7 +884,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/events/e_5.png"
+          }
+        }
       },
       "text": {
         "title": "Радикалы и Пуритане",
@@ -850,7 +921,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/events/e_7.png"
+          }
+        }
       },
       "text": {
         "title": "Догма Министорума",
@@ -866,7 +942,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/inquisition/classic/events/e_8.png"
+          }
+        }
       },
       "text": {
         "title": "Абсолютные полномочия",

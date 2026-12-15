@@ -389,7 +389,11 @@
             0.14,
             0.8039647577092511,
             0.6238668779714739
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/s2.png",
+            "title": "Инженер техножрец"
+          }
         }
       },
       "group": "starter",
@@ -467,7 +471,11 @@
             0.14,
             0.8039647577092511,
             0.7237083993660856
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/s5.png",
+            "title": "Сикарийцы ржаволовчие"
+          }
         }
       },
       "group": "starter",
@@ -564,7 +572,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "combat"
+        "profile": "combat",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t0_4.png"
+          }
+        }
       },
       "group": "upgrade-1",
       "text": {
@@ -589,7 +602,10 @@
             0.14,
             0.8039647577092511,
             0.4828209191759112
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t2_1.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -615,7 +631,10 @@
             0.14,
             0.8039647577092511,
             0.5367036450079239
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t2_2.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -641,7 +660,10 @@
             0.14,
             0.8039647577092511,
             0.5747385103011093
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t2_3.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -667,7 +689,10 @@
             0.14,
             0.8039647577092511,
             0.5620602218700476
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t3_1.png"
+          }
         }
       },
       "group": "upgrade-3",
@@ -693,7 +718,10 @@
             0.14,
             0.8039647577092511,
             0.6508082408874801
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/combat/t3_2.png"
+          }
         }
       },
       "group": "upgrade-3",
@@ -719,6 +747,10 @@
             "factions/sow/adeptusmechanicus/orders/o_1.jpg": {
               "picture": "factions/sow/adeptusmechanicus/orders/o_1.jpg"
             }
+          },
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/orders/o_1.png",
+            "title": "Благословенные масла"
           }
         }
       },
@@ -742,6 +774,9 @@
             "factions/sow/adeptusmechanicus/orders/o_2.jpg": {
               "picture": "factions/sow/adeptusmechanicus/orders/o_2.jpg"
             }
+          },
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/orders/o_2.png"
           }
         }
       },
@@ -758,7 +793,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/orders/o_3.png"
+          }
+        }
       },
       "text": {
         "title": "Черепа-инфорабы",
@@ -773,7 +813,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/orders/o_4.png"
+          }
+        }
       },
       "text": {
         "title": "Священные проводники",
@@ -803,7 +848,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/events/e_1.png"
+          }
+        }
       },
       "text": {
         "title": "Поиск Знаний",
@@ -851,7 +901,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/events/e_4.png"
+          }
+        }
       },
       "text": {
         "title": "Ядерная бомбардировка",
@@ -883,7 +938,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/events/e_6.png"
+          }
+        }
       },
       "text": {
         "title": "Таинство преданности",
@@ -899,7 +959,13 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptusmechanicus/classic/events/e_7.png",
+            "title": "Благословение Бога Машины"
+          }
+        }
       },
       "text": {
         "title": "Благословение Бога-Машины",

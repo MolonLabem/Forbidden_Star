@@ -363,7 +363,11 @@
             0.14,
             0.8171806167400881,
             0.5715689381933439
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/s1.png",
+            "title": "Продвижение вперед"
+          }
         }
       },
       "group": "starter",
@@ -415,7 +419,10 @@
             0.14,
             0.8171806167400881,
             0.6444690966719493
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/s3.png"
+          }
         }
       },
       "group": "starter",
@@ -441,7 +448,10 @@
             0.14,
             0.7995594713656388,
             0.5050079239302694
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/s4.png"
+          }
         }
       },
       "group": "starter",
@@ -467,7 +477,10 @@
             0.14,
             0.8171806167400881,
             0.6888431061806656
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/s5.png"
+          }
         }
       },
       "group": "starter",
@@ -493,7 +506,11 @@
             0.14,
             0.8171806167400881,
             0.5668145800316957
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t0_1.png",
+            "title": "Фанатичное рвение"
+          }
         }
       },
       "group": "upgrade-1",
@@ -519,7 +536,10 @@
             0.14,
             0.7995594713656388,
             0.5113470681458003
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t0_2.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -545,7 +565,11 @@
             0.14,
             0.801762114537445,
             0.6302060221870047
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t0_3.png",
+            "title": "Стойкость духа"
+          }
         }
       },
       "group": "upgrade-1",
@@ -571,7 +595,10 @@
             0.14,
             0.8171806167400881,
             0.5715689381933439
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t0_4.png"
+          }
         }
       },
       "group": "upgrade-1",
@@ -597,7 +624,10 @@
             0.14,
             0.8171806167400881,
             0.5462123613312203
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t2_1.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -649,7 +679,10 @@
             0.14,
             0.8193832599118943,
             0.7237083993660856
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t2_3.png"
+          }
         }
       },
       "group": "upgrade-2",
@@ -701,7 +734,10 @@
             0.14,
             0.7951541850220264,
             0.5367036450079239
-          ]
+          ],
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/combat/t3_2.png"
+          }
         }
       },
       "group": "upgrade-3",
@@ -720,7 +756,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/orders/o_1.png"
+          }
+        }
       },
       "text": {
         "title": "Божественное Избавление",
@@ -735,7 +776,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/orders/o_2.png"
+          }
+        }
       },
       "text": {
         "title": "Крестный ход",
@@ -750,7 +796,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/orders/o_3.png"
+          }
+        }
       },
       "text": {
         "title": "Направить Праведников",
@@ -765,7 +816,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "orders"
+        "profile": "orders",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/orders/o_4.png"
+          }
+        }
       },
       "text": {
         "title": "Боевые гимны",
@@ -795,7 +851,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_1.png"
+          }
+        }
       },
       "text": {
         "title": "Несокрушимая вера",
@@ -811,7 +872,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_2.png"
+          }
+        }
       },
       "text": {
         "title": "Рождение героини",
@@ -843,7 +909,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_4.png"
+          }
+        }
       },
       "text": {
         "title": "Свершившийся факт",
@@ -859,7 +930,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_5.png"
+          }
+        }
       },
       "text": {
         "title": "Размещение десантного собора",
@@ -875,7 +951,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_6.png"
+          }
+        }
       },
       "text": {
         "title": "Рассечение тьмы",
@@ -891,7 +972,12 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_7.png"
+          }
+        }
       },
       "text": {
         "title": "Вдохновляющий оратор",
@@ -907,7 +993,13 @@
         "sourceText": "template"
       },
       "render": {
-        "profile": "events"
+        "profile": "events",
+        "template": {
+          "classic": {
+            "picture": "factions/sow/adeptasororitas/classic/events/e_8.png",
+            "title": "Абсолютная покорность"
+          }
+        }
       },
       "text": {
         "title": "Абсолютная Преданность",
