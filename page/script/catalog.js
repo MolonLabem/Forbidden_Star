@@ -105,9 +105,14 @@
     if(typeof module!=='undefined'&&module.exports)return Promise.resolve();
     return Promise.all([root.FSCache.json('data/render-profiles.json'),root.FSCache.json('data/prepared-templates.json')]).then(function(values){factionData.setProfiles(values[0]);factionData.setPrepared(values[1]);});
   }
+  function loadFactionText(id) {
+    return root.FSCache.json('factions/'+id+'/text.json', {
+      validate: function (data) { factionData.validate(data,id); }
+    });
+  }
   async function loadFactionCards(expansion,faction,displayMode) {
     await loadProfiles();
-    var data = await Promise.all([root.FSCache.json('factions/general.json'),root.FSCache.json('factions/'+expansion+'/faction.json'),root.FSCache.json('factions/'+expansion+'/'+faction+'/text.json')]);
+    var data = await Promise.all([root.FSCache.json('factions/general.json'),root.FSCache.json('factions/'+expansion+'/faction.json'),loadFactionText(expansion+'/'+faction)]);
     var index = data[1].folder.indexOf(faction); if (index<0) throw new Error('Нет фракции: '+expansion+'/'+faction);
     var rnb=await modes.load(displayMode);
     return factionCards(data[0],data[2],expansion,faction,data[1].name[index]).map(function (c) {return modes.apply(c,displayMode,rnb);});
@@ -118,12 +123,12 @@
     var pair = await Promise.all([root.FSCache.json('data/print-catalog.json'),root.FSCache.json('factions/general.json')]), spec=pair[0],general=pair[1],docs={},texts={},versions={};
     await Promise.all(spec.expansions.map(async function (expansion) {
       var doc=docs[expansion]=await root.FSCache.json('factions/'+expansion+'/faction.json');
-      await Promise.all(doc.folder.map(async function (faction) { var id=expansion+'/'+faction;texts[id]=await root.FSCache.json('factions/'+id+'/text.json');versions[id]=await root.FSCache.fingerprint(sourcePaths(expansion,faction,displayMode)); }));
+      await Promise.all(doc.folder.map(async function (faction) { var id=expansion+'/'+faction;texts[id]=await loadFactionText(id);versions[id]=await root.FSCache.fingerprint(sourcePaths(expansion,faction,displayMode)); }));
     }));
     var catalog=printCatalog(spec,general,docs,texts,displayMode,rnb);catalog.cards.forEach(function (card) { card.sourceVersion=versions[card.factionId]; });
     return {catalog:catalog,cards:catalog.cards};
   }
-  var api={folders:folders,manifest:manifest,factionCards:factionCards,printCatalog:printCatalog,sourcePaths:sourcePaths,loadProfiles:loadProfiles,loadFactionCards:loadFactionCards,loadPrintCatalog:loadPrintCatalog};
+  var api={folders:folders,manifest:manifest,factionCards:factionCards,printCatalog:printCatalog,sourcePaths:sourcePaths,loadProfiles:loadProfiles,loadFactionText:loadFactionText,loadFactionCards:loadFactionCards,loadPrintCatalog:loadPrintCatalog};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.FSCatalog=api;
 })(typeof window!=='undefined'?window:globalThis);

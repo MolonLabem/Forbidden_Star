@@ -48,9 +48,10 @@
   function box(value,name) {
     if(!Array.isArray(value)||value.length!==4||value.some(function(n){return !Number.isFinite(n)||n<0;})||!value[2]||!value[3]||value[0]+value[2]>1.00000001||value[1]+value[3]>1.00000001)fail(name);
   }
-  function validate(data) {
+  function validate(data, expectedId) {
     if(!definitions)fail('профили не загружены');
     if(!data||data.schemaVersion!==2||!/^(base|gif|sow|dl)\/[a-z]+$/.test(data.id)||!Array.isArray(data.cards)||!Array.isArray(data.groups)||!data.groups.length)fail('заголовок документа');
+    if(expectedId!==undefined && data.id!==expectedId)fail('путь документа '+data.id);
     var groups=new Set(),ids=new Set(),routes=new Set();
     data.groups.forEach(function(g){if(!g||typeof g.id!=='string'||!g.id||groups.has(g.id)||typeof g.label!=='string'||!g.label)fail('группа');groups.add(g.id);});
     data.cards.forEach(function(c){
@@ -72,6 +73,7 @@
       }
       checkPrepared(c.render.template);
       if(p.kind&&(!c.text||typeof c.text.title!=='string'||!c.text.title))fail('текст карты '+c.id);
+      if(!c.text?.title&&!c.label)fail('название '+c.id);
       if(c.asset.crop)box(c.asset.crop,'область исходного листа '+c.id);
       if(c.asset.side&&!['front','back'].includes(c.asset.side))fail('сторона '+c.id);
       if(c.render.regions){
@@ -82,7 +84,12 @@
           if(r.content&&(!c.text.regionText||typeof c.text.regionText[r.content]!=='string'))fail('текст области '+c.id);
         });
       }
-      if(p.kind==='sheet'&&(!data.factionSheet||!data.factionSheet.abilities?.length))fail('лист фракции '+c.id);
+      if(p.kind==='sheet'){
+        var abilities=data.factionSheet?.abilities;
+        if(!Array.isArray(abilities)||!abilities.length||abilities.some(function(a){
+          return !a||typeof a.title!=='string'||typeof a.text!=='string';
+        }))fail('лист фракции '+c.id);
+      }
     });
     return data;
   }
@@ -93,7 +100,7 @@
     return result;
   }
   function cards(general,data,exp,fac,factionTitle) {
-    validate(data);if(data.id!==exp+'/'+fac)fail('путь документа '+data.id);
+    validate(data,exp+'/'+fac);
     var counters={},physicalIndices={};
     return data.cards.map(function(c){
       var p=definitions.profiles[c.render.profile],tier=c.category==='combat'?data.groups.findIndex(function(g){return g.id===c.group;}):0;
@@ -117,7 +124,6 @@
       template=preparedTemplate(template);
       if(p.kind==='combat')template=combatPreview(template);
       var label=text&&text.title||c.label;
-      if(!label)fail('название '+c.id);
       return {id:c.id,factionId:data.id,exp:exp,fac:fac,category:c.category,file:c.asset.file.split('/').pop(),tier:tier,index:physicalIndices[physical],
         title:label,label:label,tierLabel:data.groups[tier].label,src:'factions/'+data.id+'/'+c.asset.file+(c.asset.query||''),kind:p.kind,text:text,
         template:template,aspect:['combat','orders','events'].includes(c.category)?c.asset.aspect||null:null,factionTitle:factionTitle||fac,nativeText:c.asset.sourceText==='printed'};

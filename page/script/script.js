@@ -314,9 +314,10 @@
     var id = exp + '/' + fac;
     if (DATA.manifest[id] || DATA.loading['man:' + id] || DATA.errors['man:' + id]) return;
     DATA.loading['man:' + id] = true;
-    fetchJSON('factions/' + exp + '/' + fac + '/text.json').then(function (t) {
-      DATA.manifest[id] = window.FSCatalog.manifest(DATA.general,t);
+    window.FSCatalog.loadFactionText(id).then(function (t) {
+      var manifest = window.FSCatalog.manifest(DATA.general,t);
       DATA.cards[id] = window.FSCatalog.factionCards(DATA.general,t,exp,fac,facNameOf(exp,fac));
+      DATA.manifest[id] = manifest;
       DATA.text[id] = {
         materials: (t && (t.materials || t.materialsText)) || null,
       };

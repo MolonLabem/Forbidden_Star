@@ -38,7 +38,18 @@
     if (!fresh) documents.set(url,pending);
     return pending;
   }
-  async function json(url, options) { return (await request(url,options)).value; }
+  async function json(url, options) {
+    var pending = request(url,options), data = (await pending).value;
+    if (options && options.validate) {
+      try { options.validate(data); }
+      catch (error) {
+        // A late consumer must not evict a newer retry for the same URL.
+        if (documents.get(url) === pending) documents.delete(url);
+        throw error;
+      }
+    }
+    return data;
+  }
   async function fingerprint(urls) {
     if (!root.crypto || !root.crypto.subtle) throw new Error('Для печати откройте справочник по HTTPS или через локальный модуль.');
     var paths = urls.slice().sort(), sources = await Promise.all(paths.map(function (url) { return request(url); }));

@@ -15,7 +15,12 @@ function inputs(){
  const rendererHash=hash(fs.readFileSync(path.join(page,'script/cardrender.js'),'utf8').replace(/\r\n/g,'\n')),jobs=[];
  for(const [key,recipe] of Object.entries(recipes.jobs)){
   const base=cards.get(recipe.cardId);if(!base)throw new Error('Missing preparation card '+key);
-  const card=modes.apply(base,recipe.mode,recipe.mode==='rnb'?rnb:null),current=JSON.parse(JSON.stringify(card));
+  // SoW's prepared backgrounds still use the original atlas. Updated now
+  // displays finished WebP sides which must never become preparation inputs.
+  const card=base.exp==='sow'&&base.kind==='sheet'&&recipe.mode==='updated'
+   ? {...base,displayMode:recipe.mode,renderMode:'composite'}
+   : modes.apply(base,recipe.mode,recipe.mode==='rnb'?rnb:null);
+  const current=JSON.parse(JSON.stringify(card));
   if((card.artSrc||null)!==recipe.artSrc)throw new Error('Artwork override changed; review recipe '+key);
   card.template=recipe.template;card.text=Object.assign({},card.text,{raster:recipe.raster});
   // A sheet never had the text.raster dispatch flag in its normalized contract.
@@ -24,10 +29,11 @@ function inputs(){
   const geometry={recipe,source:card.src,crop:card.text?.crop,side:card.text?.side,
    regions:card.text?.regions?.map(r=>{const v=Object.assign({},r);delete v.value;return v;}),
    sheet:sheet?{layout:sheet.layout,units:sheet.units?.length,initialForces:sheet.initialForces?.length,objectives:sheet.objectives?.map(Boolean)}:null};
-  const sourceHashes=sourceFiles(card),inputHash=hash({geometry,sourceHashes,rendererHash});
+  const sourceHashes=sourceFiles(card);
+  const inputHashFor=rendererHash=>hash({geometry,sourceHashes,rendererHash});
   const comparisons=recipe.mode==='rnb'?[{mode:'rnb',card,current}]:[{mode:'updated',card,current}];
   if(recipe.mode==='updated'&&rnb.cards[recipe.cardId]&&!rnb.cards[recipe.cardId].artSrc){const other=modes.apply(base,'rnb',rnb);other.template=recipe.template;other.text=Object.assign({},other.text,{raster:recipe.raster});comparisons.push({mode:'rnb',card:other,current:modes.apply(base,'rnb',rnb)});}
-  jobs.push({key,recipe,card,inputHash,sourceHashes,rendererHash,comparisons});
+  jobs.push({key,recipe,card,inputHash:inputHashFor(rendererHash),inputHashFor,sourceHashes,rendererHash,comparisons});
  }
  return jobs;
 }
