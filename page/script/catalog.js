@@ -101,9 +101,12 @@
     if(modes.normalize(displayMode)==='rnb')paths.push('data/rnb.json');
     return paths.sort();
   }
-  function loadProfiles() {
-    if(typeof module!=='undefined'&&module.exports)return Promise.resolve();
-    return Promise.all([root.FSCache.json('data/render-profiles.json'),root.FSCache.json('data/prepared-templates.json')]).then(function(values){factionData.setProfiles(values[0]);factionData.setPrepared(values[1]);});
+  async function loadProfiles() {
+    if(typeof module!=='undefined'&&module.exports)return;
+    await Promise.all([
+      root.FSCache.json('data/render-profiles.json', {validate: factionData.setProfiles}),
+      root.FSCache.json('data/prepared-templates.json', {validate: factionData.setPrepared})
+    ]);
   }
   function loadFactionText(id) {
     return root.FSCache.json('factions/'+id+'/text.json', {

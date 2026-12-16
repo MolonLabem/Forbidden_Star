@@ -18,10 +18,9 @@
   }
   function load(value) {
     if(normalize(value)!=='rnb')return Promise.resolve(null);
-    return root.FSCache.json('data/rnb.json').then(function (data) {
+    return root.FSCache.json('data/rnb.json', {validate: function (data) {
       if(data.schemaVersion!==1 || !data.cards || !data.factions)throw new Error('Некорректные правила RNB');
-      return data;
-    });
+    }});
   }
   function apply(card,value,data) {
     var mode=normalize(value),result=Object.assign({},card,{displayMode:mode,renderMode:'composite'});

@@ -2,7 +2,7 @@
 
 - This is the Russian Forbidden Stars card and FAQ site. Preserve Russian terminology and source links.
 - Darkest Dawn (`dd`) is permanently excluded by the project owner. Do not add, translate, synchronize, or recommend it. Its absence is intentional and must not be reported as a content gap.
-- Keep this repository limited to the website in `page/`, its assets, README, licence, site configuration and project instructions. Keep development tooling, tests, generated previews, exports and review reports outside the repository unless explicitly requested.
+- Use the existing static site, tools and tests. Keep generated previews, exports, review reports and temporary tooling outside the repository.
 - Supported expansion folders are `base`, `gif`, `sow` and `dl` (The Dying Light). The last reviewed English upstream is `Frytkownica/Forbidden_Star` at `c43af1acdaa6b489ae3315b2acf17b6cc20b1020` (1.5.1; the three commits since `a31d0e9` were manually reviewed). Keep legacy `tdl` card routes working through `navigation.js`; new paths and links use `dl`, matching upstream. SoW folders `adepta_sororitas`, `adeptus_mechanicus` and `dark_eldar` map to `adeptasororitas`, `adeptusmechanicus` and `darkeldar`.
 - Prepare review evidence outside the repository before applying rule changes. Do not automatically overwrite Russian text or advance the reviewed upstream commit. Preserve source citations and stable card/FAQ identifiers.
 - Preserve explicit token wording in source JSON. Token icons are a presentation preference, not a replacement for canonical rules text.
@@ -12,4 +12,4 @@
 - Validate JSON data and JavaScript syntax; check the site in a browser when changing navigation, accessibility, rendering or font glyphs. Keep temporary verification scripts and output outside the repository.
 - Grid, search and printing share `page/script/catalog.js`, built from the existing faction manifests and text. `page/data/print-catalog.json` contains print settings, eligible expansions and control IDs only; do not add a second card/faction list or stored array indices.
 - Use `FSCache.json` for shared session data; failed requests must remain retryable. Print source fingerprints must match the local generator's current source files.
-- The reusable release checks and visual references live in the sibling `Forbidden_Star-QA` directory. Follow its README; do not automatically replace visual baselines after a failing comparison.
+- Use the Node version in .node-version. Run node --test tests/*.test.cjs and node tools/validate-data.cjs for data or loader changes. Follow README.md for preparation and compatibility exports. If the separate Forbidden_Star-QA checkout is available, follow its release instructions. Never auto-update failed visual baselines.
